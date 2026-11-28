@@ -1,35 +1,29 @@
-# Relay Architecture (proposed)
+# Relay architecture (proposed)
 
-Relay is being designed as a modular TypeScript/Node.js application. This document describes a proposal, not implemented architecture.
+Relay is an experimental workflow automation prototype. This document describes the intended direction, not deployed or fully implemented services.
 
-## Major components
+## Intended components
 
-- **Editor:** React-based visual graph editor; edits a versioned workflow definition.
-- **API:** Authentication, workflow CRUD, credentials, run requests and run inspection.
-- **Workflow core:** Validates graph structure, resolves dependencies, defines execution semantics.
-- **Execution service:** Runs workflow steps, tracks state, handles retries/timeouts and cancellation.
-- **Worker system:** Executes queued jobs; workers should be isolated from API processes.
-- **Integration packages:** Typed connectors with schemas, auth requirements, trigger/action definitions and tests.
-- **Code steps:** JavaScript/TypeScript and Python support is planned. Execute code in isolated environments with resource limits, no ambient secrets, and restricted network access; never use eval or unrestricted child processes in the API.
-- **AI nodes:** Provider-neutral model configuration, prompts, tool calling, structured outputs, guardrails and observability.
-- **Persistence:** PostgreSQL for durable data; optional queue/cache infrastructure.
-- **Deployment:** Docker Compose for a single-host deployment initially; production scaling guidance later.
+- **Editor:** graph-based workflow authoring.
+- **API:** validates requests and coordinates runs.
+- **Workflow core:** schema validation, graph ordering and execution rules.
+- **Execution workers:** future isolated workers for asynchronous tasks.
+- **Connector SDK:** future typed trigger/action interfaces.
+- **Persistence:** future workflow definitions and run history.
+- **Observability:** future logs, metrics and traces.
+- **Security boundaries:** future authentication, authorization, secret handling and sandboxing.
 
-## Workflow model
+## Current scope
 
-A workflow is a directed graph with nodes, edges, typed input/output schemas, configuration, and explicit versioning. Validation should reject invalid references, unsupported node types, cycles where unsupported, and unsafe configurations before execution.
+The repository currently describes a small prototype with a graph editor, TypeScript API and limited built-in executor. Capabilities must be verified from the code and tests before being treated as available.
 
-## Execution reliability requirements
+## Security design principles
 
-- Durable run and step state.
-- Explicit statuses, timestamps and structured logs.
-- Retry policy with backoff and limits.
-- Timeouts and cancellation.
-- Idempotency strategy for retried actions.
-- Concurrency limits and queue back-pressure.
-- Secrets are encrypted at rest and never printed in logs.
-- Run history and audit events.
+- Treat workflow inputs and connector output as untrusted.
+- Avoid running arbitrary code in the API process.
+- Use least-privilege permissions.
+- Keep credentials out of workflow payloads, logs and source control.
+- Apply resource limits and isolation before introducing user-controlled code execution.
+- Require explicit permissions for network access and sensitive operations.
 
-## Security principles
-
-Workflow code is untrusted. Isolation must be a hard boundary, not a prompt or a UI feature. Prefer disposable sandbox/container execution with quotas, minimal filesystem access, explicit network policy and no access to host credentials. Treat integration credentials and AI tool permissions as least-privilege. Document the threat model before offering code execution publicly.
+These principles are goals, not a security certification.
