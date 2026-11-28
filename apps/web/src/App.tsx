@@ -46,7 +46,19 @@ function validateImport(value: unknown): value is {nodes:Node[];edges:{id?:strin
   return true;
 }
 
-function readSaved(){\n try { const saved=localStorage.getItem(STORAGE_KEY); const parsed:unknown=saved?JSON.parse(saved):null; if(validateImport(parsed)) return parsed; } catch { /* ignore invalid or unavailable storage */ }\n return {nodes:initialNodes,edges:initialEdges};\n}\n\nexport default function App(){\n const restored=readSaved();\n const [nodes,setNodes,onNodesChange]=useNodesState(restored.nodes);\n const [edges,setEdges,onEdgesChange]=useEdgesState(restored.edges);
+function readSaved() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const parsed: unknown = saved ? JSON.parse(saved) : null;
+    if (validateImport(parsed)) return parsed;
+  } catch {
+    // Ignore invalid or unavailable storage.
+  }
+  return { nodes: initialNodes, edges: initialEdges };
+}
+
+export default function App() {
+ const restored=readSaved();\n const [nodes,setNodes,onNodesChange]=useNodesState(restored.nodes);\n const [edges,setEdges,onEdgesChange]=useEdgesState(restored.edges);
  const [result,setResult]=useState("");
  const [busy,setBusy]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
