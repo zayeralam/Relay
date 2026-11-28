@@ -54,7 +54,7 @@ git clone https://github.com/zayeralam/Relay.git
 cd Relay
 ```
 
-See the pull requests and development branches for the current implementation and setup steps. Install/run instructions will be finalized after the first successful end-to-end build and test verification.
+This clone currently provides the repository and documentation only; a verified installation and run procedure is not yet published. Check the development branches and pull requests for implementation work, and do not assume the prototype is runnable from this checkout.
 
 ## Architecture direction
 
@@ -101,7 +101,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md). Roadmap items are planned.
 
 ## Contributing
 
-Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) when available on the development branch.
+Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
