@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: false
       - run: pnpm install
       - run: pnpm check
       - run: pnpm test
