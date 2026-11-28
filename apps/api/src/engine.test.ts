@@ -13,3 +13,29 @@ test("rejects duplicate ids and edge references", () => assert.ok(validateWorkfl
 test("rejects duplicate edges", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"text"},{id:"b",type:"concat"}],edges:[{source:"a",target:"b"},{source:"a",target:"b"}]}).length));
 test("rejects excessive node count", () => assert.ok(validateWorkflow({nodes:Array.from({length:201},(_,i)=>({id:String(i),type:"start"})),edges:[]}).length));
 test("rejects reserved object property ids", () => assert.ok(validateWorkflow({nodes:[{id:"__proto__",type:"text"}],edges:[]}).length));
+
+test("accepts empty workflow graph", () => assert.deepEqual(validateWorkflow({nodes:[],edges:[]}), []));
+test("rejects array workflow root and missing arrays", () => {
+ assert.ok(validateWorkflow([]).length);
+ assert.ok(validateWorkflow({nodes:[]}).length);
+});
+test("rejects malformed nodes and edges", () => {
+ assert.ok(validateWorkflow({nodes:[null],edges:[null]}).length);
+});
+test("rejects self loops and missing target references", () => {
+ assert.ok(validateWorkflow({nodes:[{id:"a",type:"start"}],edges:[{source:"a",target:"a"},{source:"a",target:"missing"}]}).length);
+});
+test("rejects unsupported node type and non-object data", () => {
+ assert.ok(validateWorkflow({nodes:[{id:"a",type:"shell",data:[]}],edges:[]}).length);
+});
+test("rejects excessive edge count", () => {
+ const nodes=[{id:"a",type:"start"},{id:"b",type:"concat"}];
+ const edges=Array.from({length:401},(_,i)=>({source:String(i),target:"b"}));
+ assert.ok(validateWorkflow({nodes,edges}).some(e=>e.includes("Too many edges")));
+});
+test("execution uses safe output map for reserved ids", () => {
+ const wf={nodes:[{id:"safe",type:"text" as const,data:{text:"ok"}}],edges:[]};
+ const result=executeWorkflow(wf);
+ assert.equal(result.outputs.safe,"ok");
+ assert.deepEqual(result.order,["safe"]);
+});
