@@ -109,7 +109,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md). Roadmap items are planned.
 
 ## Contributing
 
-Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) when available on the development branch.
+Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
 
 ## License
 
