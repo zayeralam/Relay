@@ -1,17 +1,10 @@
 # Relay
 
-<p align="center"><img src="assets/relay-hero.svg" alt="Relay — Automate the work. Own the workflow." width="100%"/></p>
+<p align="center"><img src="assets/relay-hero.svg" alt="Handcrafted Relay project banner with a conceptual workflow canvas" width="100%"/></p>
 
-<p align="center">
-  Open-source workflow automation, designed for extensibility and self-hosting.
-</p>
+<p align="center">Open-source workflow automation, designed for extensibility and self-hosting.</p>
 
-<p align="center">
-  <a href="https://github.com/zayeralam/Relay">Repository</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/ROADMAP.md">Roadmap</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+<p align="center"><a href="https://github.com/zayeralam/Relay">Repository</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="SECURITY.md">Security</a></p>
 
 ---
 
@@ -21,9 +14,9 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 
 ## Workflow concept
 
-<p align="center"><img src="assets/workflow-concept.svg" alt="Concept illustration of a visual workflow" width="100%"/></p>
+<p align="center"><img src="assets/workflow-concept.svg" alt="Handcrafted vector illustration of a workflow with start, transform, condition and connector stages" width="100%"/></p>
 
-<sub>Illustration of the product direction, not a screenshot of the current application.</sub>
+<sub>This hand-authored vector is a concept, not a screenshot of the running product. Planned components are labelled.</sub>
 
 ## Project vision
 
@@ -65,10 +58,9 @@ See the pull requests and development branches for the current implementation an
 
 ## Architecture direction
 
-<p align="center"><img src="assets/architecture-concept.svg" alt="Proposed Relay architecture diagram" width="100%"/></p>
+<p align="center"><img src="assets/architecture-concept.svg" alt="Handcrafted conceptual diagram of proposed editor, core, SDK, workers, storage, observability and security layers" width="100%"/></p>
 
-<sub>Proposed architecture; not all depicted components exist yet.</sub>
-
+<sub>Hand-authored concept; not all components shown exist yet.</sub>
 
 Relay is intended to evolve into a modular platform:
 
