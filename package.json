@@ -1,0 +1,13 @@
+{
+  "name": "relay",
+  "private": true,
+  "description": "Open-source visual workflow automation platform",
+  "packageManager": "pnpm@10.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @relay/api --filter @relay/web dev",
+    "check": "pnpm -r --if-present check",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build"
+  }
+}
