@@ -58,7 +58,9 @@ function readSaved() {
 }
 
 export default function App() {
- const restored=readSaved();\n const [nodes,setNodes,onNodesChange]=useNodesState(restored.nodes);\n const [edges,setEdges,onEdgesChange]=useEdgesState(restored.edges);
+ const restored=readSaved();
+ const [nodes,setNodes,onNodesChange]=useNodesState(restored.nodes);
+ const [edges,setEdges,onEdgesChange]=useEdgesState(restored.edges);
  const [result,setResult]=useState("");
  const [busy,setBusy]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
