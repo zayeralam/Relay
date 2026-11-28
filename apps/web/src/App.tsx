@@ -1,16 +1,50 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   ReactFlow, Background, Controls, MiniMap, addEdge,
   useEdgesState, useNodesState, type Connection, type Node,
 } from "@xyflow/react";
 
 type Kind = "start" | "text" | "concat";
+const STORAGE_KEY = "relay.workflow.v1";
 const initialNodes: Node[] = [
   { id:"start", position:{x:80,y:120}, data:{label:"Start",value:"Hello",kind:"start"}, type:"input" },
   { id:"text", position:{x:300,y:120}, data:{label:"Text",text:"Relay",kind:"text"}, type:"default" },
   { id:"concat", position:{x:520,y:120}, data:{label:"Join text",separator:" ",kind:"concat"}, type:"output" },
 ];
 const initialEdges=[{id:"e1",source:"start",target:"concat"},{id:"e2",source:"text",target:"concat"}];
+
+function validateImport(value: unknown): value is {nodes:Node[];edges:{id?:string;source:string;target:string}[]} {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const v=value as Record<string,unknown>;
+  if (!Array.isArray(v.nodes)||!Array.isArray(v.edges)||v.nodes.length>200||v.edges.length>400) return false;
+  const ids=new Set<string>();
+  for (const n of v.nodes) {
+    if (!n||typeof n!=="object"||Array.isArray(n)) return false;
+    const node=n as Record<string,unknown>;
+    if (typeof node.id!=="string"||!node.id.trim()||node.id.length>128||ids.has(node.id)) return false;
+    ids.add(node.id);
+    if (!node.position||typeof node.position!=="object") return false;
+    const p=node.position as Record<string,unknown>;
+    if (!Number.isFinite(p.x)||!Number.isFinite(p.y)) return false;
+    if (!node.data||typeof node.data!=="object"||Array.isArray(node.data)) return false;
+    const d=node.data as Record<string,unknown>;
+    if (!["start","text","concat"].includes(String(d.kind))) return false;
+    if (typeof d.label!=="string"||d.label.length>256) return false;
+    if (d.kind==="start" && d.value!==undefined && !(d.value===null||["string","number","boolean"].includes(typeof d.value))) return false;
+    if (d.kind==="text" && (typeof d.text!=="string"||d.text.length>100000)) return false;
+    if (d.kind==="concat" && (typeof d.separator!=="string"||d.separator.length>256)) return false;
+  }
+  const pairs=new Set<string>();
+  for (const e of v.edges) {
+    if (!e||typeof e!=="object"||Array.isArray(e)) return false;
+    const edge=e as Record<string,unknown>;
+    if (typeof edge.source!=="string"||typeof edge.target!=="string"||!ids.has(edge.source)||!ids.has(edge.target)||edge.source===edge.target) return false;
+    const pair=JSON.stringify([edge.source,edge.target]);
+    if (pairs.has(pair)) return false;
+    pairs.add(pair);
+  }
+  return true;
+}
 
 export default function App(){
  const [nodes,setNodes,onNodesChange]=useNodesState(initialNodes);
@@ -22,6 +56,11 @@ export default function App(){
  const kind=(active?.data.kind as Kind|undefined);
  const update=(key:string,value:unknown)=>setNodes(ns=>ns.map(n=>n.id===selected?{...n,data:{...n.data,[key]:value}}:n));
  const onConnect=useCallback((c:Connection)=>setEdges(es=>addEdge(c,es)),[setEdges]);
+
+ useEffect(()=>{
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify({nodes,edges})); } catch { /* storage may be unavailable */ }
+ },[nodes,edges]);
+
  function addNode(k:Kind){
   const id=k+"-"+crypto.randomUUID().slice(0,8);
   const data=k==="start"?{label:"Start",kind:k,value:""}:k==="text"?{label:"Text",kind:k,text:""}:{label:"Join text",kind:k,separator:""};
@@ -29,11 +68,15 @@ export default function App(){
   setSelected(id);
  }
  function save(){const blob=new Blob([JSON.stringify({nodes,edges},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="relay-workflow.json";a.click();URL.revokeObjectURL(url);}
- async function load(file?:File){if(!file)return;try{const v=JSON.parse(await file.text());if(!Array.isArray(v.nodes)||!Array.isArray(v.edges))throw new Error("Invalid workflow file");setNodes(v.nodes);setEdges(v.edges);setResult("Workflow loaded.");}catch{setResult("Could not load file: expected a valid Relay JSON workflow.");}}
+ async function load(file?:File){
+  if(!file)return;
+  try{const v:unknown=JSON.parse(await file.text());if(!validateImport(v))throw new Error("Invalid workflow file");setNodes(v.nodes);setEdges(v.edges);setSelected(null);setResult("Workflow loaded and validated.");}
+  catch{setResult("Import rejected: invalid workflow structure, node data, IDs, positions or edges.");}
+ }
  async function runWorkflow(){
   setBusy(true);setResult("");
   const payload={nodes:nodes.map(n=>({id:n.id,type:n.data.kind,data:n.data})),edges:edges.map(({source,target})=>({source,target}))};
-  try{const response=await fetch("http://127.0.0.1:3001/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();setResult(response.ok?JSON.stringify(data,null,2):JSON.stringify(data,null,2));}
+  try{const response=await fetch("http://127.0.0.1:3001/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();setResult(JSON.stringify(data,null,2));}
   catch{setResult("API unreachable. Start it with: pnpm --filter @relay/api dev");}
   finally{setBusy(false);}
  }
