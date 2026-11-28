@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs><style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif}.node{fill:#f7f7f5;stroke:#9b9b96;stroke-width:1.4}.label{font-size:14px;fill:#171717;font-weight:600}.sub{font-size:12px;fill:#666}.wire{fill:none;stroke:#7c7c77;stroke-width:2}.pulse{fill:#171717}
+.node:hover{stroke:#111;stroke-width:2.5}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}}
+</style></defs>
+<rect width="1200" height="600" fill="#f0efec"/><rect x="24" y="24" width="1152" height="552" rx="14" fill="#fafaf9" stroke="#d1d1cc"/>
+<text x="58" y="76" font-size="26" fill="#191919" font-weight="700">Relay / workflow editor</text><text x="58" y="103" font-size="13" fill="#777">Illustrative workflow — not a live application screenshot</text>
+<g stroke="#ddd" stroke-width="1" stroke-dasharray="2 8"><path d="M90 130V530"/><path d="M180 130V530"/><path d="M270 130V530"/><path d="M360 130V530"/><path d="M450 130V530"/><path d="M540 130V530"/><path d="M630 130V530"/><path d="M720 130V530"/><path d="M810 130V530"/><path d="M900 130V530"/><path d="M990 130V530"/><path d="M1080 130V530"/></g>
+<g class="wire"><path d="M285 265C365 265 365 265 445 265"/><path d="M630 265C710 265 710 265 790 265"/></g>
+<circle class="pulse" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M285 265C365 265 365 265 445 265"/></circle><circle class="pulse" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M630 265C710 265 710 265 790 265"/></circle>
+<g><rect class="node" x="120" y="218" rx="12" width="165" height="95"/><text class="label" x="143" y="251">Start</text><text class="sub" x="143" y="276">Value · “Hello”</text><circle cx="275" cy="265" r="5" fill="#333"/></g>
+<g><rect class="node" x="445" y="218" rx="12" width="185" height="95"/><text class="label" x="470" y="251">Text</text><text class="sub" x="470" y="276">String · “Relay”</text><circle cx="445" cy="265" r="5" fill="#333"/><circle cx="620" cy="265" r="5" fill="#333"/></g>
+<g><rect class="node" x="790" y="218" rx="12" width="230" height="95"/><text class="label" x="815" y="251">Join text</text><text class="sub" x="815" y="276">Separator · space</text><circle cx="790" cy="265" r="5" fill="#333"/></g>
+<rect x="120" y="385" width="900" height="105" rx="10" fill="#f2f2f0" stroke="#d1d1cc"/><text x="148" y="421" font-size="14" font-weight="600" fill="#222">Execution model</text><text x="148" y="449" font-size="13" fill="#555">Validate graph → topological ordering → execute supported node types → return outputs + order</text>
+<text x="58" y="540" font-size="12" fill="#777">Concept diagram • animated connection pulses • hover over node cards</text></svg>
