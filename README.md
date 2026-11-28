@@ -1,8 +1,7 @@
 # Relay
 
-<p align="center">
-  <a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Relay workflow studio concept — hover interaction in the SVG artwork; open the image for full size" width="100%"></a>
-</p>
+<p align="center"><img src="assets/relay-execution-tour.svg" width="100%" alt="Animated explanation of Relay workflow execution"/></p>
+
 
 <p align="center"><strong>Open-source workflow automation, designed for extensibility and self-hosting.</strong></p>
 
@@ -19,31 +18,17 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 
 > **Project status: experimental prototype.** Implementations are limited and distributed across development branches. Relay is not production-ready.
 
-## Interactive visual tour
+## How Relay works (animated)
 
-<details open>
-<summary><strong>01 — Workflow studio concept</strong> (expand / collapse)</summary>
+<p align="center"><img src="assets/relay-execution-tour.svg" width="100%" alt="Animated Start, Text and Concat graph explaining execution"/></p>
 
-<p align="center"><a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Interactive Relay workspace concept; SVG nodes animate on hover" width="100%"></a></p>
+This diagram explains the currently supported Start, Text and Concat flow. It is explanatory artwork, not a screenshot.
 
-<sub>Hover over the node cards in the SVG artwork for subtle motion. Click the image to open the original SVG. Concept artwork, not a live application screenshot.</sub>
-</details>
+## API lifecycle
 
-<details>
-<summary><strong>02 — Workflow graph</strong></summary>
+<p align="center"><img src="assets/relay-api-lifecycle.svg" width="100%" alt="Animated API request lifecycle"/></p>
 
-<p align="center"><a href="assets/workflow-concept.svg"><img src="assets/workflow-concept.svg" alt="Workflow concept showing trigger, transform, condition and output nodes" width="100%"></a></p>
-
-<sub>Animated connections and hover-responsive nodes are part of this hand-authored SVG. This illustrates a proposed interaction, not implemented product functionality.</sub>
-</details>
-
-<details>
-<summary><strong>03 — Proposed architecture</strong></summary>
-
-<p align="center"><a href="assets/architecture-concept.svg"><img src="assets/architecture-concept.svg" alt="Relay proposed architecture concept" width="100%"></a></p>
-
-<sub>Open the SVG for its full-resolution view. Architecture illustration is a proposal; components shown may not exist.</sub>
-</details>
+The API validates the request, orders the graph, runs supported nodes and returns outputs.
 
 ## Video
 
