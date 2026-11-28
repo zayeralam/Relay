@@ -1,28 +1,59 @@
 # Relay
 
-<p align="center"><img src="assets/relay-hero.svg" alt="Handcrafted Relay project banner with a conceptual workflow canvas" width="100%"/></p>
+<p align="center">
+  <a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Relay workflow studio concept — hover interaction in the SVG artwork; open the image for full size" width="100%"></a>
+</p>
 
-<p align="center">Open-source workflow automation, designed for extensibility and self-hosting.</p>
+<p align="center"><strong>Open-source workflow automation, designed for extensibility and self-hosting.</strong></p>
 
-<p align="center"><a href="https://github.com/zayeralam/Relay">Repository</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="SECURITY.md">Security</a></p>
+<p align="center">
+  <a href="https://github.com/zayeralam/Relay">Repository</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
 
 ---
 
-Relay is an early-stage project exploring a developer-friendly way to connect tasks, services and logic into visual workflows. The long-term goal is a dependable execution core, modular integrations, programmable steps and optional AI capabilities—with control over deployment and data.
+Relay is an early-stage project exploring a developer-friendly way to connect tasks, services and logic into visual workflows. Its long-term direction is a dependable execution core, modular integrations, programmable steps and optional AI capabilities—with deployment and data control.
 
-> **Status:** experimental prototype. The repository's development branches contain a small React Flow editor, a TypeScript API and a limited built-in executor. It is not production-ready.
+> **Project status: experimental prototype.** Implementations are limited and distributed across development branches. Relay is not production-ready.
 
-## Workflow concept
+## Interactive visual tour
 
-<p align="center"><img src="assets/workflow-concept.svg" alt="Handcrafted vector illustration of a workflow with start, transform, condition and connector stages" width="100%"/></p>
+<details open>
+<summary><strong>01 — Workflow studio concept</strong> (expand / collapse)</summary>
 
-<sub>This hand-authored vector is a concept, not a screenshot of the running product. Planned components are labelled.</sub>
+<p align="center"><a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Interactive Relay workspace concept; SVG nodes animate on hover" width="100%"></a></p>
+
+<sub>Hover over the node cards in the SVG artwork for subtle motion. Click the image to open the original SVG. Concept artwork, not a live application screenshot.</sub>
+</details>
+
+<details>
+<summary><strong>02 — Workflow graph</strong></summary>
+
+<p align="center"><a href="assets/workflow-concept.svg"><img src="assets/workflow-concept.svg" alt="Workflow concept showing trigger, transform, condition and output nodes" width="100%"></a></p>
+
+<sub>Animated connections and hover-responsive nodes are part of this hand-authored SVG. This illustrates a proposed interaction, not implemented product functionality.</sub>
+</details>
+
+<details>
+<summary><strong>03 — Proposed architecture</strong></summary>
+
+<p align="center"><a href="assets/architecture-concept.svg"><img src="assets/architecture-concept.svg" alt="Relay proposed architecture concept" width="100%"></a></p>
+
+<sub>Open the SVG for its full-resolution view. Architecture illustration is a proposal; components shown may not exist.</sub>
+</details>
+
+## Video
+
+<sub>No verified product demo video has been recorded or published yet. We won't embed unrelated videos or pretend concept art is a working demo. Once a real walkthrough is available, it can be embedded here.</sub>
 
 ## Project vision
 
-- **Visual workflow design** — build automations on a graph canvas.
+- **Visual workflow design** — graph-based automation authoring.
 - **Extensible connectors** — modular integrations with typed interfaces.
-- **Programmable workflows** — code steps, only once safely sandboxed.
+- **Programmable workflows** — code steps, contingent on safe sandboxing.
 - **AI capabilities** — optional AI-powered steps and controlled tool use.
 - **Self-hosting** — deployment and data control as design priorities.
 - **Reliability and observability** — durable execution, logs, retries and lifecycle controls as roadmap goals.
@@ -43,26 +74,20 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 | AI/agent workflows | Not implemented |
 | Production security and reliability | Not implemented |
 
-## Quick start (development prototype)
+## Quick start
 
-The app prototype is currently on development branches and is not yet ready for a verified one-command setup.
-
-Prerequisites planned for the prototype: Node.js 22+ and pnpm 10.
+The current default-branch checkout is documentation-focused; a verified one-command setup is not published yet.
 
 ```bash
 git clone https://github.com/zayeralam/Relay.git
 cd Relay
 ```
 
-This clone currently provides the repository and documentation only; a verified installation and run procedure is not yet published. Check the development branches and pull requests for implementation work, and do not assume the prototype is runnable from this checkout.
+This clone currently provides repository documentation and assets. Check development branches and pull requests for prototype implementation work; do not assume this checkout is runnable.
 
 ## Architecture direction
 
-<p align="center"><img src="assets/architecture-concept.svg" alt="Handcrafted conceptual diagram of proposed editor, core, SDK, workers, storage, observability and security layers" width="100%"/></p>
-
-<sub>Hand-authored concept; not all components shown exist yet.</sub>
-
-Relay is intended to evolve into a modular platform:
+Relay is intended to evolve toward a modular platform:
 
 1. **Editor** — visual workflow editing and node configuration.
 2. **API** — workflow management, permissions and run requests.
@@ -101,7 +126,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md). Roadmap items are planned.
 
 ## Contributing
 
-Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
