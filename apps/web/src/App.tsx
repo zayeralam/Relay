@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ReactFlow, Background, Controls, MiniMap, addEdge,
-  useEdgesState, useNodesState, type Connection, type Node,
+  useEdgesState, useNodesState, type Connection, type Node, type Edge,
 } from "@xyflow/react";
 
 type Kind = "start" | "text" | "concat";
@@ -13,7 +13,7 @@ const initialNodes: Node[] = [
 ];
 const initialEdges=[{id:"e1",source:"start",target:"concat"},{id:"e2",source:"text",target:"concat"}];
 
-function validateImport(value: unknown): value is {nodes:Node[];edges:{id?:string;source:string;target:string}[]} {
+function validateImport(value: unknown): value is {nodes:Node[];edges:Edge[]} {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const v=value as Record<string,unknown>;
   if (!Array.isArray(v.nodes)||!Array.isArray(v.edges)||v.nodes.length>200||v.edges.length>400) return false;
@@ -38,7 +38,7 @@ function validateImport(value: unknown): value is {nodes:Node[];edges:{id?:strin
   for (const e of v.edges) {
     if (!e||typeof e!=="object"||Array.isArray(e)) return false;
     const edge=e as Record<string,unknown>;
-    if (typeof edge.source!=="string"||typeof edge.target!=="string"||!ids.has(edge.source)||!ids.has(edge.target)||edge.source===edge.target) return false;
+    if (typeof edge.id!=="string"||!edge.id.trim()||typeof edge.source!=="string"||typeof edge.target!=="string"||!ids.has(edge.source)||!ids.has(edge.target)||edge.source===edge.target) return false;
     const pair=JSON.stringify([edge.source,edge.target]);
     if (pairs.has(pair)) return false;
     pairs.add(pair);
