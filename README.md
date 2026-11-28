@@ -76,14 +76,16 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 
 ## Quick start
 
-The current default-branch checkout is documentation-focused; a verified one-command setup is not published yet.
+The repository includes a minimal prototype, not a complete automation platform. A development setup is provided below; it has not been independently verified in this session.
 
 ```bash
 git clone https://github.com/zayeralam/Relay.git
 cd Relay
+pnpm install
+pnpm dev
 ```
 
-This clone currently provides repository documentation and assets. Check development branches and pull requests for prototype implementation work; do not assume this checkout is runnable.
+The API listens on `127.0.0.1:3001` and the Vite development server is typically available at `http://localhost:5173`. If startup fails, check that Node.js 22+ and pnpm are installed. Do not expose the API publicly or send sensitive data.
 
 ## Architecture direction
 

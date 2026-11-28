@@ -14,6 +14,9 @@ The engine checks node IDs, supported types, unknown edge endpoints, and self-lo
 
 - `GET /health`: basic health response.
 - `POST /execute`: executes JSON workflow with `nodes` and `edges`.
+- Requests must use `Content-Type: application/json` and stay within the API's 1 MB body limit.
+- The development server binds to loopback (`127.0.0.1`); it is not intended to be exposed to a network.
+- The current endpoint has no authentication, rate limiting, persistence, or durable job handling. Treat it as local experimentation only.
 
 ## Not yet implemented
 
