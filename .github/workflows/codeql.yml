@@ -2,10 +2,42 @@ name: CodeQL
 on:
   push:
     branches: [main]
+    paths:
+      - 'apps/**/*.js'
+      - 'apps/**/*.jsx'
+      - 'apps/**/*.ts'
+      - 'apps/**/*.tsx'
+      - 'packages/**/*.js'
+      - 'packages/**/*.jsx'
+      - 'packages/**/*.ts'
+      - 'packages/**/*.tsx'
+      - 'src/**/*.js'
+      - 'src/**/*.jsx'
+      - 'src/**/*.ts'
+      - 'src/**/*.tsx'
+      - '*.js'
+      - '*.jsx'
+      - '*.ts'
+      - '*.tsx'
   pull_request:
     branches: [main]
-  schedule:
-    - cron: '30 5 * * 1'
+    paths:
+      - 'apps/**/*.js'
+      - 'apps/**/*.jsx'
+      - 'apps/**/*.ts'
+      - 'apps/**/*.tsx'
+      - 'packages/**/*.js'
+      - 'packages/**/*.jsx'
+      - 'packages/**/*.ts'
+      - 'packages/**/*.tsx'
+      - 'src/**/*.js'
+      - 'src/**/*.jsx'
+      - 'src/**/*.ts'
+      - 'src/**/*.tsx'
+      - '*.js'
+      - '*.jsx'
+      - '*.ts'
+      - '*.tsx'
 permissions:
   contents: read
 jobs:
