@@ -1,12 +1,21 @@
-# Security notes
+# Security scope
 
-Relay is experimental and must not be deployed as a public service in its current state.
+Relay is an experimental prototype and is not suitable for public production deployment.
 
-- No authentication or authorization is implemented.
-- No credential vault or secrets management exists.
-- The MVP only executes a small allowlist of built-in operations; arbitrary user code is not supported.
-- The API is not hardened against abuse, resource exhaustion, or hostile network exposure.
-- Future code execution must use a separate sandbox boundary, resource quotas, restrictive network/filesystem policies, and explicit secret isolation. In-process execution and unrestricted shell access are not acceptable.
-- Review the threat model and tests before adding execution, integrations, or AI tool access.
+## Prototype API protections
 
-Report security issues privately to the repository owner rather than publishing exploit details.
+- Binds to loopback by default.
+- Accepts only JSON on the execution route.
+- Enforces a request-size ceiling and request timeout.
+- Validates graph shape, identifiers, duplicate edges, supported node types and graph limits.
+- Uses only built-in operations; no arbitrary code or external integrations are executed.
+
+These safeguards reduce some risks but do not constitute a security audit. The API has no production authentication, authorization, credential storage, durable execution or sandbox. Keep it on localhost; do not use real secrets or sensitive data.
+
+## Future requirements
+
+Before public deployment, implement authentication/authorization, secure credential handling, isolated execution, resource/network restrictions, logging/auditing, dependency review, security testing and documented operational controls.
+
+## Reporting
+
+Use GitHub's private vulnerability reporting feature if enabled; otherwise contact the maintainer privately rather than posting sensitive details publicly.
