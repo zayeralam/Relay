@@ -1,7 +1,8 @@
 # Relay
 
+<p align="center"><img src="assets/relay-hero.svg" alt="Relay — Automate the work. Own the workflow." width="100%"/></p>
+
 <p align="center">
-  <strong>Automate the work. Own the workflow.</strong><br/>
   Open-source workflow automation, designed for extensibility and self-hosting.
 </p>
 
@@ -17,6 +18,12 @@
 Relay is an early-stage project exploring a developer-friendly way to connect tasks, services and logic into visual workflows. The long-term goal is a dependable execution core, modular integrations, programmable steps and optional AI capabilities—with control over deployment and data.
 
 > **Status:** experimental prototype. The repository's development branches contain a small React Flow editor, a TypeScript API and a limited built-in executor. It is not production-ready.
+
+## Workflow concept
+
+<p align="center"><img src="assets/workflow-concept.svg" alt="Concept illustration of a visual workflow" width="100%"/></p>
+
+<sub>Illustration of the product direction, not a screenshot of the current application.</sub>
 
 ## Project vision
 
@@ -57,6 +64,11 @@ cd Relay
 See the pull requests and development branches for the current implementation and setup steps. Install/run instructions will be finalized after the first successful end-to-end build and test verification.
 
 ## Architecture direction
+
+<p align="center"><img src="assets/architecture-concept.svg" alt="Proposed Relay architecture diagram" width="100%"/></p>
+
+<sub>Proposed architecture; not all depicted components exist yet.</sub>
+
 
 Relay is intended to evolve into a modular platform:
 
