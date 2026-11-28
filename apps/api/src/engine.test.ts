@@ -39,3 +39,8 @@ test("execution uses safe output map for reserved ids", () => {
  assert.equal(result.outputs.safe,"ok");
  assert.deepEqual(result.order,["safe"]);
 });
+
+test("rejects non-string text node data", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"text",data:{text:5}}],edges:[]}).length));
+test("rejects oversized text payloads", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"text",data:{text:"x".repeat(100001)}}],edges:[]}).length));
+test("rejects non-string separators", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"concat",data:{separator:42}}],edges:[]}).length));
+test("rejects complex start values", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"start",data:{value:{nested:true}}}],edges:[]}).length));
