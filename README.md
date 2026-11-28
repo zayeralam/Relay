@@ -1,82 +1,27 @@
 # Relay
 
-<p align="center">
-  <a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Relay workflow studio concept — hover interaction in the SVG artwork; open the image for full size" width="100%"></a>
-</p>
+<p align="center"><strong>A small workflow-automation prototype with a visual graph and TypeScript execution core.</strong></p>
 
-<p align="center"><strong>Open-source workflow automation, designed for extensibility and self-hosting.</strong></p>
+> **Status: experimental prototype.** Relay is not production-ready. Concept artwork and planned capabilities are not implemented features.
 
-<p align="center">
-  <a href="https://github.com/zayeralam/Relay">Repository</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/ROADMAP.md">Roadmap</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+## Current scope
 
----
-
-Relay is an early-stage project exploring a developer-friendly way to connect tasks, services and logic into visual workflows. Its long-term direction is a dependable execution core, modular integrations, programmable steps and optional AI capabilities—with deployment and data control.
-
-> **Project status: experimental prototype.** Implementations are limited and distributed across development branches. Relay is not production-ready.
-
-## Interactive visual tour
-
-<details open>
-<summary><strong>01 — Workflow studio concept</strong> (expand / collapse)</summary>
-
-<p align="center"><a href="assets/relay-hero.svg"><img src="assets/relay-hero.svg" alt="Interactive Relay workspace concept; SVG nodes animate on hover" width="100%"></a></p>
-
-<sub>Hover over the node cards in the SVG artwork for subtle motion. Click the image to open the original SVG. Concept artwork, not a live application screenshot.</sub>
-</details>
-
-<details>
-<summary><strong>02 — Workflow graph</strong></summary>
-
-<p align="center"><a href="assets/workflow-concept.svg"><img src="assets/workflow-concept.svg" alt="Workflow concept showing trigger, transform, condition and output nodes" width="100%"></a></p>
-
-<sub>Animated connections and hover-responsive nodes are part of this hand-authored SVG. This illustrates a proposed interaction, not implemented product functionality.</sub>
-</details>
-
-<details>
-<summary><strong>03 — Proposed architecture</strong></summary>
-
-<p align="center"><a href="assets/architecture-concept.svg"><img src="assets/architecture-concept.svg" alt="Relay proposed architecture concept" width="100%"></a></p>
-
-<sub>Open the SVG for its full-resolution view. Architecture illustration is a proposal; components shown may not exist.</sub>
-</details>
-
-## Video
-
-<sub>No verified product demo video has been recorded or published yet. We won't embed unrelated videos or pretend concept art is a working demo. Once a real walkthrough is available, it can be embedded here.</sub>
-
-## Project vision
-
-- **Visual workflow design** — graph-based automation authoring.
-- **Extensible connectors** — modular integrations with typed interfaces.
-- **Programmable workflows** — code steps, contingent on safe sandboxing.
-- **AI capabilities** — optional AI-powered steps and controlled tool use.
-- **Self-hosting** — deployment and data control as design priorities.
-- **Reliability and observability** — durable execution, logs, retries and lifecycle controls as roadmap goals.
-
-## Implementation status
+The repository's prototype supports a limited set of built-in workflow operations (Start, Text and Concat/Join), basic graph validation/order, and a development API. The editor and implementation are evolving; verify the current branch and CI before relying on specific behavior.
 
 | Capability | Status |
 |---|---|
-| Basic graph canvas | Prototype on development branches |
-| TypeScript API | Prototype on development branches |
-| Built-in start/text/concat operations | Prototype |
-| Graph validation and ordering | Prototype |
-| Workflow persistence | Not implemented |
-| Authentication / authorization | Not implemented |
+| Visual workflow editor | Prototype |
+| Built-in Start/Text/Concat nodes | Prototype |
+| Graph validation and execution | Prototype |
+| Accounts, authentication and authorization | Not implemented |
 | Credential vault | Not implemented |
 | Integration catalog | Not implemented |
-| Sandboxed code execution | Not implemented |
-| AI/agent workflows | Not implemented |
-| Production security and reliability | Not implemented |
+| Durable workflow storage | Not implemented |
+| Sandboxed arbitrary code | Not implemented |
+| AI/agent execution | Not implemented |
+| Production deployment/security | Not implemented |
 
-## Quick start
-
-The repository includes a minimal prototype, not a complete automation platform. A development setup is provided below; it has not been independently verified in this session.
+## Development
 
 ```bash
 git clone https://github.com/zayeralam/Relay.git
@@ -85,50 +30,23 @@ pnpm install
 pnpm dev
 ```
 
-The API listens on `127.0.0.1:3001` and the Vite development server is typically available at `http://localhost:5173`. If startup fails, check that Node.js 22+ and pnpm are installed. Do not expose the API publicly or send sensitive data.
+Development requirements: Node.js 22+ and pnpm. This setup is not a production deployment guide.
 
-## Architecture direction
+## Security warning
 
-Relay is intended to evolve toward a modular platform:
-
-1. **Editor** — visual workflow editing and node configuration.
-2. **API** — workflow management, permissions and run requests.
-3. **Workflow core** — versioned schema, validation and execution semantics.
-4. **Workers** — isolated, observable job execution.
-5. **Connector SDK** — typed triggers, actions and credential interfaces.
-6. **Code sandbox** — separate, constrained execution environments.
-7. **AI layer** — optional model providers, structured outputs and controlled tools.
-8. **Storage/deployment** — durable storage, backups and self-hosted operations.
-
-This is a proposed direction, not a description of fully implemented services.
-
-## Security
-
-**Do not deploy the current prototype publicly or use it with production credentials or sensitive data.** Authentication, authorization, credential management, durable execution and hardened sandboxing are not yet implemented.
-
-Workflow code and connector actions must be treated as untrusted. Future execution features require isolation, resource limits, restricted network/filesystem access and secret separation.
+**Do not expose this prototype to the public internet or use production credentials, secrets, or sensitive data.** The API currently lacks authentication, authorization and production-grade isolation/rate limiting. Treat workflow inputs as untrusted.
 
 Read [SECURITY.md](SECURITY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Roadmap
 
-- [ ] Editor usability and node configuration
-- [ ] Workflow save/load and schema versioning
-- [ ] Durable runs and execution history
-- [ ] Queue, retries, timeout and cancellation
-- [ ] Authentication, authorization and audit events
-- [ ] Credential vault
-- [ ] Connector SDK and integrations
-- [ ] Sandboxed code runtime
-- [ ] AI nodes and tool permission controls
-- [ ] Self-hosted deployment, backups and upgrades
-- [ ] Security review and verified CI
+Persistence, reliable execution, authentication/authorization, credential management, connector support, isolated execution, AI features and production deployment are planned—not currently promised capabilities.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md). Roadmap items are planned.
+See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Contributing
 
-Contributions and thoughtful reviews are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
