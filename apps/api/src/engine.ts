@@ -7,6 +7,8 @@ export interface ExecutionResult { outputs: Record<string, unknown>; order: stri
 const MAX_NODES = 200;
 const MAX_EDGES = 400;
 const MAX_ID_LENGTH = 128;
+const MAX_TEXT_LENGTH = 100_000;
+const MAX_SEPARATOR_LENGTH = 256;
 const NODE_TYPES: readonly string[] = ["start", "text", "concat"];
 
 export function validateWorkflow(input: unknown): string[] {
@@ -25,6 +27,13 @@ export function validateWorkflow(input: unknown): string[] {
     else ids.add(node.id);
     if (typeof node.type !== "string" || !NODE_TYPES.includes(node.type)) errors.push(`Unsupported node type: ${String(node.type)}`);
     if (node.data !== undefined && (!node.data || typeof node.data !== "object" || Array.isArray(node.data))) errors.push(`Node ${index} data must be an object`);
+    else if (node.data && typeof node.data === "object" && !Array.isArray(node.data)) {
+      const data = node.data as Record<string, unknown>;
+      if (node.type === "text" && data.text !== undefined && (typeof data.text !== "string" || data.text.length > MAX_TEXT_LENGTH)) errors.push(`Node ${index} text must be a string of at most ${MAX_TEXT_LENGTH} characters`);
+      if (node.type === "concat" && data.separator !== undefined && (typeof data.separator !== "string" || data.separator.length > MAX_SEPARATOR_LENGTH)) errors.push(`Node ${index} separator must be a string of at most ${MAX_SEPARATOR_LENGTH} characters`);
+      if (node.type === "start" && data.value !== undefined && !(data.value === null || ["string", "number", "boolean"].includes(typeof data.value))) errors.push(`Node ${index} start value must be a primitive`);
+      if (node.type === "start" && typeof data.value === "string" && data.value.length > MAX_TEXT_LENGTH) errors.push(`Node ${index} start value is too long`);
+    }
   }
   const seenEdges = new Set<string>();
   for (const [index, raw] of wf.edges.entries()) {
