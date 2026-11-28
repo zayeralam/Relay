@@ -1,0 +1,12 @@
+name: Permissions check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm workflow runs
+        run: echo "Pull request workflow is active; project checks are configured separately."
