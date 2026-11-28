@@ -14,7 +14,7 @@ const server = createServer((req, res) => {
   if (req.headers["content-type"]?.split(";")[0].trim().toLowerCase() !== "application/json") { send(415, { error: "Content-Type must be application/json" }); return; }
   const declared = Number(req.headers["content-length"]);
   if (Number.isFinite(declared) && declared > MAX_BODY) { send(413, { error: "Payload too large" }); req.destroy(); return; }
-  let body = "";
+  let body = "";\n  let receivedBytes = 0;
   let finished = false;
   req.setTimeout(10_000, () => { finished = true; send(408, { error: "Request timed out" }); req.destroy(); });
   req.on("data", chunk => {
