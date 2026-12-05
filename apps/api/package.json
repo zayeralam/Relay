@@ -5,5 +5,5 @@
   "type": "module",
   "scripts": { "dev": "tsx watch src/server.ts", "check": "tsc --noEmit", "test": "tsx --test src/*.test.ts" },
   "dependencies": {},
-  "devDependencies": { "@types/node": "^22.10.2", "tsx": "^4.19.2", "typescript": "^5.7.2" }
+  "devDependencies": { "@types/node": "^22.10.2", "tsx": "^4.19.2", "typescript": "^7.0.2" }
 }
