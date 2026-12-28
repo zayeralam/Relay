@@ -6,9 +6,13 @@
 - `text`: emits `data.text` as a string.
 - `concat`: combines upstream node outputs in edge-list order, using `data.separator`.
 
+## Workflow document format
+
+New editor saves, JSON exports and execution requests include `schemaVersion: 1`. The API rejects explicitly supplied unsupported versions. For backward compatibility, it continues to accept legacy documents that omit `schemaVersion`; the editor upgrades those documents to version 1 when it next saves or exports them. A future incompatible format must use a new version and an explicit migration rather than silently changing version 1 semantics.
+
 ## Validation
 
-The engine checks node IDs, supported types, unknown edge endpoints, and self-loops. Execution uses a topological sort and rejects cycles. This is a prototype, not a full workflow specification.
+The engine checks node IDs, supported types, node data, unknown edge endpoints, duplicate edges and self-loops. Execution uses a topological sort and rejects cycles. This is a prototype, not a full workflow specification.
 
 ## API
 
