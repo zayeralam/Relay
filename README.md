@@ -67,7 +67,8 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 | Built-in start/text/concat operations | Implemented in the prototype |
 | Graph validation and ordering | Implemented in the API prototype |
 | Browser-local autosave, restore and JSON import/export | Implemented; stored in the current browser only |
-| Server-side workflow persistence and durable storage | Not implemented |\n| Authentication / authorization | Not implemented |
+| Server-side workflow persistence and durable storage | Not implemented |
+| Authentication / authorization | Not implemented |
 | Credential vault | Not implemented |
 | Integration catalog | Not implemented |
 | Sandboxed code execution | Not implemented |
@@ -113,7 +114,8 @@ Read [SECURITY.md](SECURITY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 ## Roadmap
 
 - [ ] Editor usability and node configuration
-- [x] Browser-local workflow autosave, restore and validated JSON import/export\n- [ ] Server-side workflow persistence and schema versioning
+- [x] Browser-local workflow autosave, restore and validated JSON import/export
+- [ ] Server-side workflow persistence and schema versioning
 - [ ] Durable runs and execution history
 - [ ] Queue, retries, timeout and cancellation
 - [ ] Authentication, authorization and audit events
