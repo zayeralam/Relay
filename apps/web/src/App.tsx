@@ -75,7 +75,7 @@ function readSaved() {
 }
 
 export default function App() {
- const restored=readSaved();
+ const [restored]=useState(readSaved);
  const [nodes,setNodes,onNodesChange]=useNodesState(restored.nodes);
  const [edges,setEdges,onEdgesChange]=useEdgesState(restored.edges);
  const [result,setResult]=useState("");
@@ -117,8 +117,8 @@ export default function App() {
  async function runWorkflow(){
   setBusy(true);setResult("");
   const payload={nodes:nodes.map(n=>({id:n.id,type:n.data.kind,data:n.data})),edges:edges.map(({source,target})=>({source,target}))};
-  try{const response=await fetch("http://127.0.0.1:3001/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();setResult(JSON.stringify(data,null,2));}
-  catch{setResult("API unreachable. Start it with: pnpm --filter @relay/api dev");}
+  try{const response=await fetch("http://127.0.0.1:3001/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const body=await response.text();let data:unknown;try{data=JSON.parse(body);}catch{throw new Error(`API returned an invalid response (HTTP ${response.status}).`);}if(!response.ok){const message=data&&typeof data==="object"&&"error" in data?String((data as {error:unknown}).error):`Request failed (HTTP ${response.status}).`;throw new Error(message);}setResult(JSON.stringify(data,null,2));}
+  catch(error){setResult(error instanceof Error?error.message:"Unable to reach the Relay API. Start it with: pnpm --filter @relay/api dev");}
   finally{setBusy(false);}
  }
  return <main>
