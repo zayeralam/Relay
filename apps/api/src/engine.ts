@@ -1,7 +1,8 @@
 export type NodeType = "start" | "text" | "concat";
 export interface WorkflowNode { id: string; type: NodeType; data?: Record<string, unknown>; }
 export interface WorkflowEdge { source: string; target: string; }
-export interface Workflow { nodes: WorkflowNode[]; edges: WorkflowEdge[]; }
+export const WORKFLOW_SCHEMA_VERSION = 1 as const;
+export interface Workflow { schemaVersion?: number; nodes: WorkflowNode[]; edges: WorkflowEdge[]; }
 export interface ExecutionResult { outputs: Record<string, unknown>; order: string[]; }
 
 const MAX_NODES = 200;
@@ -15,7 +16,10 @@ export function validateWorkflow(input: unknown): string[] {
   const errors: string[] = [];
   if (!input || typeof input !== "object" || Array.isArray(input)) return ["workflow must be an object"];
   const wf = input as Record<string, unknown>;
-  if (!Array.isArray(wf.nodes) || !Array.isArray(wf.edges)) return ["nodes and edges must be arrays"];
+  if (wf.schemaVersion !== undefined && wf.schemaVersion !== WORKFLOW_SCHEMA_VERSION) {
+    errors.push(`Unsupported workflow schema version: ${String(wf.schemaVersion)}`);
+  }
+  if (!Array.isArray(wf.nodes) || !Array.isArray(wf.edges)) return [...errors, "nodes and edges must be arrays"];
   if (wf.nodes.length > MAX_NODES) errors.push(`Too many nodes (maximum ${MAX_NODES})`);
   if (wf.edges.length > MAX_EDGES) errors.push(`Too many edges (maximum ${MAX_EDGES})`);
   const ids = new Set<string>();
