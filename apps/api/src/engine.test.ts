@@ -44,3 +44,17 @@ test("rejects non-string text node data", () => assert.ok(validateWorkflow({node
 test("rejects oversized text payloads", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"text",data:{text:"x".repeat(100001)}}],edges:[]}).length));
 test("rejects non-string separators", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"concat",data:{separator:42}}],edges:[]}).length));
 test("rejects complex start values", () => assert.ok(validateWorkflow({nodes:[{id:"a",type:"start",data:{value:{nested:true}}}],edges:[]}).length));
+
+
+test("accepts explicitly versioned workflow documents", () => {
+ const workflow={schemaVersion:1,nodes:[{id:"a",type:"text" as const,data:{text:"v1"}}],edges:[]};
+ assert.deepEqual(validateWorkflow(workflow), []);
+ assert.equal(executeWorkflow(workflow).outputs.a,"v1");
+});
+test("rejects unsupported workflow schema versions", () => {
+ assert.ok(validateWorkflow({schemaVersion:2,nodes:[],edges:[]}).some(error=>error.includes("Unsupported workflow schema version")));
+ assert.throws(()=>executeWorkflow({schemaVersion:2,nodes:[],edges:[]} as never),/Unsupported workflow schema version/);
+});
+test("continues accepting legacy unversioned workflow payloads", () => {
+ assert.deepEqual(validateWorkflow({nodes:[],edges:[]}), []);
+});
