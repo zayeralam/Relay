@@ -81,13 +81,24 @@ export default function App() {
  const [result,setResult]=useState("");
  const [busy,setBusy]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
+ const [storageStatus,setStorageStatus]=useState<"saving"|"saved"|"error">("saving");
  const active=nodes.find(n=>n.id===selected);
  const kind=(active?.data.kind as Kind|undefined);
  const update=(key:string,value:unknown)=>setNodes(ns=>ns.map(n=>n.id===selected?{...n,data:{...n.data,[key]:value}}:n));
  const onConnect=useCallback((c:Connection)=>setEdges(es=>addEdge(c,es)),[setEdges]);
 
  useEffect(()=>{
-  try { localStorage.setItem(STORAGE_KEY,JSON.stringify({nodes,edges})); } catch { /* storage may be unavailable */ }
+  try {
+   const serialized=JSON.stringify({nodes,edges});
+   if (!withinImportSize(serialized)) {
+    setStorageStatus("error");
+    return;
+   }
+   localStorage.setItem(STORAGE_KEY,serialized);
+   setStorageStatus("saved");
+  } catch {
+   setStorageStatus("error");
+  }
  },[nodes,edges]);
 
  function addNode(k:Kind){
@@ -115,6 +126,7 @@ export default function App() {
   <nav className="toolbar"><button onClick={()=>addNode("start")}>+ Start</button><button onClick={()=>addNode("text")}>+ Text</button><button onClick={()=>addNode("concat")}>+ Join</button><button onClick={save}>Export JSON</button><label className="file-button">Import JSON<input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];e.target.value="";void load(file);}}/></label><button onClick={()=>{setNodes([]);setEdges([]);setResult("");setSelected(null);}}>Clear canvas</button></nav>
   <section className="canvas"><ReactFlow nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} onNodeClick={(_,n)=>setSelected(n.id)} onPaneClick={()=>setSelected(null)} fitView><Background/><Controls/><MiniMap/></ReactFlow></section>
   {active&&<section className="editor"><strong>Edit node: {active.id}</strong><label>Label<input value={String(active.data.label??"")} onChange={e=>update("label",e.target.value)}/></label>{kind==="start"&&<label>Value<input value={String(active.data.value??"")} onChange={e=>update("value",e.target.value)}/></label>}{kind==="text"&&<label>Text<textarea value={String(active.data.text??"")} onChange={e=>update("text",e.target.value)}/></label>}{kind==="concat"&&<label>Separator<input value={String(active.data.separator??"")} onChange={e=>update("separator",e.target.value)}/></label>}<button onClick={()=>{setEdges(es=>es.filter(e=>e.source!==active.id&&e.target!==active.id));setNodes(ns=>ns.filter(n=>n.id!==active.id));setSelected(null);}}>Delete node</button></section>}
+  <p className="storage-status" role="status" aria-live="polite">{storageStatus==="saved"?"Workflow saved in this browser.":storageStatus==="saving"?"Saving workflow…":"Workflow could not be saved in this browser. Export JSON to keep a backup."}</p>
   {result&&<section className="result" aria-live="polite"><strong>Execution result</strong><pre>{result}</pre></section>}
   <footer>Built-in node types only. Experimental prototype; not for public deployment.</footer>
  </main>;
