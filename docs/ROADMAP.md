@@ -9,7 +9,8 @@ Relay is experimental; this roadmap is directional and may change.
 - [ ] Define and version a workflow schema.
 
 ## Workflow lifecycle
-- [ ] Save/load workflows.
+- [x] Browser-local workflow autosave, restore, and JSON import/export (size-bounded and validated).
+- [ ] Server-side workflow persistence and durable storage.
 - [ ] Run history and status.
 - [ ] Cancellation, timeouts and retry policy.
 - [ ] Durable execution and queueing.
