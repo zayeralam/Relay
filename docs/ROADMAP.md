@@ -6,10 +6,11 @@ Relay is experimental; this roadmap is directional and may change.
 - [ ] Verify a clean install and end-to-end development setup.
 - [ ] Add and verify CI checks for build, tests and linting.
 - [ ] Improve editor usability and node configuration.
-- [ ] Define and version a workflow schema.
+- [x] Define workflow schema version 1, reject unsupported versions, and retain legacy unversioned payload compatibility.
 
 ## Workflow lifecycle
-- [ ] Save/load workflows.
+- [x] Browser-local workflow autosave, restore, and JSON import/export (size-bounded and validated).
+- [ ] Server-side workflow persistence and durable storage.
 - [ ] Run history and status.
 - [ ] Cancellation, timeouts and retry policy.
 - [ ] Durable execution and queueing.

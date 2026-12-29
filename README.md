@@ -62,11 +62,13 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 
 | Capability | Status |
 |---|---|
-| Basic graph canvas | Prototype on development branches |
-| TypeScript API | Prototype on development branches |
-| Built-in start/text/concat operations | Prototype |
-| Graph validation and ordering | Prototype |
-| Workflow persistence | Not implemented |
+| Basic graph canvas | Implemented in the editor prototype |
+| TypeScript API | Implemented as a local development API |
+| Built-in start/text/concat operations | Implemented in the prototype |
+| Graph validation and ordering | Implemented in the API prototype |
+| Versioned workflow document contract | Version 1; legacy unversioned payloads remain supported |
+| Browser-local autosave, restore and JSON import/export | Implemented; stored in the current browser only |
+| Server-side workflow persistence and durable storage | Not implemented |
 | Authentication / authorization | Not implemented |
 | Credential vault | Not implemented |
 | Integration catalog | Not implemented |
@@ -76,7 +78,7 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 
 ## Quick start
 
-The repository includes a minimal prototype, not a complete automation platform. A development setup is provided below; it has not been independently verified in this session.
+The repository includes a minimal prototype, not a complete automation platform. GitHub Actions verifies dependency installation, type checks, tests and production builds. The following commands start the local development environment.
 
 ```bash
 git clone https://github.com/zayeralam/Relay.git
@@ -113,7 +115,8 @@ Read [SECURITY.md](SECURITY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 ## Roadmap
 
 - [ ] Editor usability and node configuration
-- [ ] Workflow save/load and schema versioning
+- [x] Browser-local workflow autosave, restore and validated JSON import/export
+- [ ] Server-side workflow persistence
 - [ ] Durable runs and execution history
 - [ ] Queue, retries, timeout and cancellation
 - [ ] Authentication, authorization and audit events
