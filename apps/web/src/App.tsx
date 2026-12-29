@@ -5,6 +5,7 @@ import {
 } from "@xyflow/react";
 
 type Kind = "start" | "text" | "concat";
+const WORKFLOW_SCHEMA_VERSION = 1 as const;
 const STORAGE_KEY = "relay.workflow.v1";
 const MAX_IMPORT_BYTES = 900_000;
 const MAX_POSITION = 100_000;
@@ -19,9 +20,10 @@ function withinImportSize(serialized: string): boolean {
   return new TextEncoder().encode(serialized).byteLength <= MAX_IMPORT_BYTES;
 }
 
-function validateImport(value: unknown): value is {nodes:Node[];edges:Edge[]} {
+function validateImport(value: unknown): value is {schemaVersion?: 1;nodes:Node[];edges:Edge[]} {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const v=value as Record<string,unknown>;
+  if (v.schemaVersion !== undefined && v.schemaVersion !== WORKFLOW_SCHEMA_VERSION) return false;
   if (!Array.isArray(v.nodes)||!Array.isArray(v.edges)||v.nodes.length>200||v.edges.length>400) return false;
   const ids=new Set<string>();
   for (const n of v.nodes) {
@@ -66,12 +68,12 @@ function readSaved() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && withinImportSize(saved)) {
       const parsed: unknown = JSON.parse(saved);
-      if (validateImport(parsed)) return parsed;
+      if (validateImport(parsed)) return {schemaVersion:WORKFLOW_SCHEMA_VERSION,nodes:parsed.nodes,edges:parsed.edges};
     }
   } catch {
     // Ignore invalid or unavailable storage.
   }
-  return { nodes: initialNodes, edges: initialEdges };
+  return { schemaVersion:WORKFLOW_SCHEMA_VERSION, nodes: initialNodes, edges: initialEdges };
 }
 
 export default function App() {
@@ -89,7 +91,7 @@ export default function App() {
 
  useEffect(()=>{
   try {
-   const serialized=JSON.stringify({nodes,edges});
+   const serialized=JSON.stringify({schemaVersion:WORKFLOW_SCHEMA_VERSION,nodes,edges});
    if (!withinImportSize(serialized)) {
     setStorageStatus("error");
     return;
@@ -107,7 +109,7 @@ export default function App() {
   setNodes(ns=>[...ns,{id,position:{x:120+ns.length*30,y:220+ns.length*20},data,type:k==="start"?"input":k==="concat"?"output":"default"}]);
   setSelected(id);
  }
- function save(){const blob=new Blob([JSON.stringify({nodes,edges},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="relay-workflow.json";a.click();URL.revokeObjectURL(url);}
+ function save(){const blob=new Blob([JSON.stringify({schemaVersion:WORKFLOW_SCHEMA_VERSION,nodes,edges},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="relay-workflow.json";a.click();URL.revokeObjectURL(url);}
  async function load(file?:File){
   if(!file)return;
   if(file.size>MAX_IMPORT_BYTES){setResult("Import rejected: workflow file exceeds the 900 KB import limit.");return;}
@@ -116,7 +118,7 @@ export default function App() {
  }
  async function runWorkflow(){
   setBusy(true);setResult("");
-  const payload={nodes:nodes.map(n=>({id:n.id,type:n.data.kind,data:n.data})),edges:edges.map(({source,target})=>({source,target}))};
+  const payload={schemaVersion:WORKFLOW_SCHEMA_VERSION,nodes:nodes.map(n=>({id:n.id,type:n.data.kind,data:n.data})),edges:edges.map(({source,target})=>({source,target}))};
   try{const response=await fetch("http://127.0.0.1:3001/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const body=await response.text();let data:unknown;try{data=JSON.parse(body);}catch{throw new Error(`API returned an invalid response (HTTP ${response.status}).`);}if(!response.ok){const message=data&&typeof data==="object"&&"error" in data?String((data as {error:unknown}).error):`Request failed (HTTP ${response.status}).`;throw new Error(message);}setResult(JSON.stringify(data,null,2));}
   catch(error){setResult(error instanceof Error?error.message:"Unable to reach the Relay API. Start it with: pnpm --filter @relay/api dev");}
   finally{setBusy(false);}

@@ -66,6 +66,7 @@ Relay is an early-stage project exploring a developer-friendly way to connect ta
 | TypeScript API | Implemented as a local development API |
 | Built-in start/text/concat operations | Implemented in the prototype |
 | Graph validation and ordering | Implemented in the API prototype |
+| Versioned workflow document contract | Version 1; legacy unversioned payloads remain supported |
 | Browser-local autosave, restore and JSON import/export | Implemented; stored in the current browser only |
 | Server-side workflow persistence and durable storage | Not implemented |
 | Authentication / authorization | Not implemented |
@@ -115,7 +116,7 @@ Read [SECURITY.md](SECURITY.md) and [docs/SECURITY.md](docs/SECURITY.md).
 
 - [ ] Editor usability and node configuration
 - [x] Browser-local workflow autosave, restore and validated JSON import/export
-- [ ] Server-side workflow persistence and schema versioning
+- [ ] Server-side workflow persistence
 - [ ] Durable runs and execution history
 - [ ] Queue, retries, timeout and cancellation
 - [ ] Authentication, authorization and audit events
